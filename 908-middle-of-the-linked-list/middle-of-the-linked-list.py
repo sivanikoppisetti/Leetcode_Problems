@@ -5,18 +5,9 @@
 #         self.next = next
 class Solution:
     def middleNode(self, head: ListNode | None) -> ListNode | None:
-        # Definition for singly-linked list.
-        #count nodes
-        count = 0
-        temp =  head
-        while temp != None:
-            temp = temp.next
-            count += 1
-        half = count // 2
-        #starting from the fifrst node again
-        temp = head
-        for i in range(half):
-            temp = temp.next
-        return temp        
-        #bsic apporach
-        
+        #tortise and hare approach
+        slow = fast = head 
+        while fast != None and fast.next != None:
+            slow = slow.next #slow moves 1 step 
+            fast = fast.next.next # fast moves 2 steps
+        return slow
